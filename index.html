@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Principais características, desempenho e ficha técnica do helicóptero R66 Turbine: turbina Rolls-Royce RR300, cinco lugares, comandos hidráulicos e porta-malas de 136 kg.">
+<meta name="color-scheme" content="light dark">
+<title>R66 Turbine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    /* superfícies claras */
+    --ground:     #E7EAEA;
+    --surface:    #F4F6F6;
+    --surface-2:  #DCE1E1;
+    --ink:        #0E1719;
+    --ink-2:      #3B4A4D;
+    --muted:      #67767A;
+    --line:       #C4CCCC;
+    --line-soft:  #D5DBDB;
+    --accent:     #A85E17;
+    --accent-gfx: #C98325;
+
+    /* faixa escura — fixa nos dois temas */
+    --deep:       #0B1214;
+    --deep-2:     #101C20;
+    --deep-ink:   #E6ECEB;
+    --deep-muted: #7E9093;
+    --deep-line:  #23343A;
+    --deep-accent:#E4A13A;
+
+    --maxw: 1120px;
+    --prose: 62ch;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:    #0A1113;
+      --surface:   #101A1D;
+      --surface-2: #162427;
+      --ink:       #E2E9E8;
+      --ink-2:     #AEBCBC;
+      --muted:     #7C8C8E;
+      --line:      #223236;
+      --line-soft: #1A2A2E;
+      --accent:    #E4A13A;
+      --accent-gfx:#E4A13A;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:    #0A1113;
+    --surface:   #101A1D;
+    --surface-2: #162427;
+    --ink:       #E2E9E8;
+    --ink-2:     #AEBCBC;
+    --muted:     #7C8C8E;
+    --line:      #223236;
+    --line-soft: #1A2A2E;
+    --accent:    #E4A13A;
+    --accent-gfx:#E4A13A;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: "Saira Condensed", "Arial Narrow", Arial, sans-serif;
+    font-weight: 600;
+    line-height: 1.02;
+    text-wrap: balance;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  p { margin: 0; }
+  a { color: inherit; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .band .eyebrow { color: var(--deep-muted); }
+
+  /* ---------- faixa escura ---------- */
+  .band {
+    background: var(--deep);
+    color: var(--deep-ink);
+    background-image:
+      radial-gradient(120% 90% at 18% -10%, #16282E 0%, rgba(11,18,20,0) 62%);
+  }
+
+  .hero { padding: clamp(56px, 9vw, 104px) 0 clamp(24px, 4vw, 40px); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: end;
+  }
+
+  .hero h1 {
+    font-size: clamp(4.5rem, 15vw, 10.5rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 18px 0 0;
+    color: var(--deep-ink);
+  }
+  .hero h1 .light {
+    display: block;
+    font-weight: 500;
+    font-size: 0.34em;
+    letter-spacing: 0.24em;
+    color: var(--deep-accent);
+    margin-top: 0.35em;
+  }
+
+  .hero-lead {
+    color: #B9C7C8;
+    max-width: 46ch;
+    font-size: 1.05rem;
+    margin-top: 26px;
+  }
+
+  .rule-accent {
+    width: 64px; height: 3px; background: var(--deep-accent);
+    margin-bottom: 22px;
+  }
+
+  .keyfigs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--deep-line);
+    border-left: 1px solid var(--deep-line);
+  }
+  .keyfig {
+    border-right: 1px solid var(--deep-line);
+    border-bottom: 1px solid var(--deep-line);
+    padding: 18px 20px 20px;
+  }
+  .keyfig .val {
+    font-family: "Saira Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--deep-ink);
+  }
+  .keyfig .val span { font-size: 0.44em; font-weight: 500; color: var(--deep-muted); margin-left: 0.28em; letter-spacing: 0.04em; }
+  .keyfig .lbl {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--deep-muted); margin-top: 10px;
+  }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 24px;
+    border: 1px solid var(--deep-accent);
+    color: var(--deep);
+    background: var(--deep-accent);
+    transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+  .btn:hover { background: #F2B95A; border-color: #F2B95A; transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--deep-ink); border-color: var(--deep-line); }
+  .btn.ghost:hover { border-color: var(--deep-accent); color: var(--deep-accent); background: transparent; }
+
+  .btn.solid-dark { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+  .btn.solid-dark:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.line-dark { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.line-dark:hover { border-color: var(--accent); color: var(--accent); }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--accent-gfx);
+    outline-offset: 3px;
+  }
+
+  /* ---------- desenho técnico ---------- */
+  .schematic { padding: clamp(20px, 4vw, 44px) 0 clamp(48px, 7vw, 88px); }
+  .schematic-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 20px; flex-wrap: wrap;
+    border-top: 1px solid var(--deep-line);
+    padding-top: 14px; margin-bottom: 8px;
+  }
+  .schematic figure { margin: 0; }
+  .schematic svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .draw { animation: sweep 1900ms cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes sweep {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 -8% 0 0); }
+  }
+  .dims { animation: fade 700ms ease 1500ms both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ---------- seções claras ---------- */
+  .section { padding: clamp(56px, 8vw, 104px) 0; }
+  .section + .section { border-top: 1px solid var(--line-soft); }
+
+  .section-head { max-width: var(--prose); margin-bottom: clamp(32px, 5vw, 52px); }
+  .section-head h2 {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    letter-spacing: -0.005em;
+    margin-top: 14px;
+    color: var(--ink);
+  }
+  .section-head p { color: var(--ink-2); margin-top: 16px; }
+
+  .feats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .feat {
+    padding: 30px 28px 34px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .feat + .feat { padding-left: 28px; border-left: 1px solid var(--line); }
+  .feats .feat:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+  .feat h3 {
+    font-size: 1.5rem; letter-spacing: 0.01em; color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .feat .tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: 14px;
+  }
+  .feat p { color: var(--ink-2); font-size: 0.95rem; }
+
+  /* desempenho */
+  .perf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .perf-cell { background: var(--surface); padding: 26px 24px 28px; }
+  .perf-cell .n {
+    font-family: "Saira Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 2.9rem; font-weight: 600; line-height: 1;
+    font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .perf-cell .n span { font-size: 0.4em; color: var(--muted); margin-left: 0.25em; }
+  .perf-cell .k {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-top: 12px;
+  }
+  .perf-cell .s { font-size: 0.85rem; color: var(--ink-2); margin-top: 6px; }
+
+  /* ficha técnica */
+  .specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 56px); }
+  .spec-group h3 {
+    font-size: 1.05rem; letter-spacing: 0.14em; color: var(--muted);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500;
+    padding-bottom: 12px; border-bottom: 1px solid var(--ink);
+    text-transform: uppercase;
+  }
+  .spec-group dl { margin: 0; }
+  .spec-row {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 13px 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .spec-row dt {
+    color: var(--ink-2); font-size: 0.92rem;
+    flex: 1 1 auto; display: flex; align-items: baseline; gap: 10px;
+  }
+  .spec-row dt::after {
+    content: ""; flex: 1 1 auto; min-width: 12px;
+    border-bottom: 1px dotted var(--line); transform: translateY(-4px);
+  }
+  .spec-row dd {
+    margin: 0; flex: 0 0 auto; text-align: right;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.88rem; font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+
+  /* configurações */
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 56px); }
+  .opt {
+    display: grid; grid-template-columns: 92px 1fr; gap: 20px;
+    padding: 22px 0; border-top: 1px solid var(--line-soft);
+    align-items: start;
+  }
+  .opt .code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); padding-top: 3px;
+  }
+  .opt strong { font-weight: 600; display: block; margin-bottom: 4px; }
+  .opt p { color: var(--ink-2); font-size: 0.92rem; }
+
+  /* cta final */
+  .close { background: var(--surface-2); }
+  .close-grid {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(28px, 5vw, 64px); align-items: center;
+  }
+  .close h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); color: var(--ink); }
+  .close p { color: var(--ink-2); margin-top: 16px; max-width: 46ch; }
+
+  .contact { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .contact a {
+    background: var(--surface); padding: 20px 24px; text-decoration: none;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    transition: background 150ms ease;
+  }
+  .contact a:hover { background: var(--ground); }
+  .contact .who {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+  .contact .what { font-weight: 500; color: var(--ink); }
+
+  footer { background: var(--deep); color: var(--deep-muted); padding: 44px 0 56px; }
+  footer p { font-size: 0.82rem; max-width: 78ch; }
+  footer p + p { margin-top: 12px; }
+  footer .mark {
+    font-family: "Saira Condensed", "Arial Narrow", Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: 0.2em; font-size: 1rem;
+    color: var(--deep-ink); margin-bottom: 18px;
+  }
+
+  /* revelação no scroll */
+  .rise { opacity: 0; transform: translateY(18px); transition: opacity 620ms ease, transform 620ms ease; }
+  .rise.in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    /* o desenho perde legibilidade abaixo desta largura: rola no próprio quadro */
+    .schematic figure { overflow-x: auto; }
+    .schematic svg { min-width: 700px; }
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid, .close-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feat + .feat { padding-left: 28px; border-left: 1px solid var(--line); }
+    .feats .feat:nth-child(3n+1) { padding-left: 28px; border-left: 1px solid var(--line); }
+    .feats .feat:nth-child(2n+1) { padding-left: 0; border-left: 0; }
+    .perf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .specs, .opts { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .feats, .perf { grid-template-columns: minmax(0, 1fr); }
+    .feat, .feats .feat:nth-child(3n+1), .feats .feat:nth-child(2n+1) { padding-left: 0; border-left: 0; }
+    .keyfigs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .opt { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .draw, .dims { animation: none; clip-path: none; opacity: 1; }
+    .rise { opacity: 1; transform: none; transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<!-- ============ ABERTURA ============ -->
+<div class="band">
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="rule-accent"></div>
+        <p class="eyebrow">Monoturbina leve &middot; 5 lugares &middot; Rolls-Royce RR300</p>
+        <h1>R66<span class="light">Turbine</span></h1>
+        <p class="hero-lead">
+          O helicóptero que trouxe a confiabilidade da turbina para a categoria leve:
+          cinco lugares, comandos hidráulicos, porta-malas de verdade e a simplicidade
+          mecânica que fez a fama da Robinson.
+        </p>
+        <div class="cta-row">
+          <!-- EDITAR: trocar pelo número de WhatsApp da sua operação -->
+          <a class="btn" href="https://wa.me/5500000000000">Falar com um especialista</a>
+          <a class="btn ghost" href="#ficha">Ver ficha técnica</a>
+        </div>
+      </div>
+
+      <div class="keyfigs">
+        <div class="keyfig">
+          <div class="val">110 <span>kt</span></div>
+          <div class="lbl">Cruzeiro &middot; 204 km/h</div>
+        </div>
+        <div class="keyfig">
+          <div class="val">648 <span>km</span></div>
+          <div class="lbl">Alcance máximo</div>
+        </div>
+        <div class="keyfig">
+          <div class="val">5 <span>lug.</span></div>
+          <div class="lbl">Piloto + 4 passageiros</div>
+        </div>
+        <div class="keyfig">
+          <div class="val">1.225 <span>kg</span></div>
+          <div class="lbl">Peso máximo de decolagem</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ DESENHO TÉCNICO ============ -->
+  <section class="schematic">
+    <div class="wrap">
+      <div class="schematic-head">
+        <p class="eyebrow">Vista lateral &middot; dimensões externas</p>
+        <p class="eyebrow">Rotor bipá &middot; rotor de cauda 2 pás</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 1180 430" role="img" aria-label="Desenho técnico em vista lateral do helicóptero R66 Turbine, com as cotas de diâmetro do rotor principal e de comprimento total.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7E9093"></path>
+            </marker>
+          </defs>
+
+          <g class="draw" fill="none" stroke="#E6ECEB" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <!-- disco do rotor -->
+            <ellipse cx="548" cy="76" rx="430" ry="16" stroke="#2C4249" stroke-width="1.4" stroke-dasharray="6 7"></ellipse>
+            <!-- pás do rotor principal -->
+            <path d="M 548 70 Q 330 60 118 88" stroke="#E4A13A"></path>
+            <path d="M 548 70 Q 770 60 978 88" stroke="#E4A13A"></path>
+            <!-- cubo e mastro -->
+            <path d="M 522 64 L 574 64 L 566 82 L 530 82 Z" stroke="#E4A13A"></path>
+            <path d="M 540 82 L 540 128 M 556 82 L 556 128"></path>
+
+            <!-- cabine -->
+            <path d="M 268 216 C 266 168 316 132 388 128 L 566 128 C 632 132 668 168 686 214 C 700 248 636 268 516 270 C 380 272 268 258 268 216 Z"></path>
+            <!-- janelas e linha da porta -->
+            <path d="M 306 208 C 306 176 342 154 392 152 L 520 152 C 556 154 578 172 592 206 Z" stroke="#5E7378" stroke-width="1.5"></path>
+            <path d="M 424 154 L 424 248" stroke="#5E7378" stroke-width="1.5"></path>
+
+            <!-- cone de cauda -->
+            <path d="M 664 178 L 1056 188 L 1102 192 L 1104 222 L 1056 218 L 674 232 Z"></path>
+            <!-- estabilizador horizontal -->
+            <path d="M 928 202 L 928 178 L 1004 178 L 1004 204 Z" stroke-width="1.8"></path>
+            <!-- derivas superior e inferior -->
+            <path d="M 1054 188 L 1086 118 L 1124 122 L 1110 194 Z"></path>
+            <path d="M 1080 220 L 1098 264 L 1130 258 L 1108 216 Z"></path>
+            <!-- rotor de cauda -->
+            <circle cx="1106" cy="156" r="44" stroke="#2C4249" stroke-width="1.4" stroke-dasharray="5 6"></circle>
+            <path d="M 1106 116 L 1106 196" stroke="#E4A13A" stroke-width="2"></path>
+
+            <!-- esquis e suportes -->
+            <path d="M 272 314 C 264 294 296 286 336 290 L 720 290 L 748 288"></path>
+            <path d="M 358 268 L 334 290 M 358 268 L 384 290 M 596 270 L 572 290 M 596 270 L 622 290"></path>
+          </g>
+
+          <g class="dims" fill="none" stroke="#7E9093" stroke-width="1.2"
+             font-family="'IBM Plex Mono', monospace" font-size="15">
+            <!-- diâmetro do rotor principal -->
+            <path d="M 118 40 L 978 40" marker-start="url(#ar)" marker-end="url(#ar)"></path>
+            <path d="M 118 44 L 118 84 M 978 44 L 978 84" stroke-dasharray="3 4"></path>
+            <text x="548" y="28" fill="#B9C7C8" stroke="none" text-anchor="middle">&#216; 10,06 m &mdash; rotor principal</text>
+
+            <!-- comprimento total, rotores girando -->
+            <path d="M 118 384 L 1132 384" marker-start="url(#ar)" marker-end="url(#ar)"></path>
+            <path d="M 118 96 L 118 380 M 1132 264 L 1132 380" stroke-dasharray="3 4"></path>
+            <text x="625" y="410" fill="#B9C7C8" stroke="none" text-anchor="middle">11,86 m &mdash; comprimento total, rotores girando</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CARACTERÍSTICAS ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head rise">
+      <p class="eyebrow">O que define o modelo</p>
+      <h2>Turbina, cinco lugares e nenhum excesso</h2>
+      <p>
+        O R66 nasceu em 2010 como a resposta da Robinson a um pedido antigo dos operadores:
+        a mesma célula simples e barata de manter, agora com motor a turbina. O resultado é
+        um helicóptero com potência de sobra ao nível do mar, partida elétrica sem cerimônia
+        e um custo por hora que continua fazendo sentido.
+      </p>
+    </div>
+
+    <div class="feats">
+      <div class="feat rise">
+        <span class="tag">Grupo motopropulsor</span>
+        <h3>Rolls-Royce RR300</h3>
+        <p>
+          Turboeixo de 300 shp instalado com folga: 270 shp na decolagem e 224 shp contínuos.
+          Trabalhar abaixo do limite é o que preserva o motor e mantém desempenho em dias quentes
+          e em altitude.
+        </p>
+      </div>
+      <div class="feat rise">
+        <span class="tag">Cabine</span>
+        <h3>Cinco lugares reais</h3>
+        <p>
+          Dois assentos à frente e um banco corrido para três atrás, com visibilidade panorâmica
+          e portas amplas dos dois lados. Cintos de três pontos, comandos duplos removíveis e
+          bancos com estrutura absorvedora de energia.
+        </p>
+      </div>
+      <div class="feat rise">
+        <span class="tag">Comandos</span>
+        <h3>Hidráulico de série</h3>
+        <p>
+          Servocomandos hidráulicos eliminam o retorno de esforço no cíclico e no coletivo.
+          A pilotagem fica leve em cruzeiro longo e precisa em pairado, mesmo com peso máximo.
+        </p>
+      </div>
+      <div class="feat rise">
+        <span class="tag">Carga</span>
+        <h3>Porta-malas de 136 kg</h3>
+        <p>
+          Compartimento dedicado de 0,5 m&sup3; sob o banco traseiro, acessível por fora &mdash;
+          uma raridade na categoria. Bagagem de quatro pessoas sem invadir a cabine.
+        </p>
+      </div>
+      <div class="feat rise">
+        <span class="tag">Combustível</span>
+        <h3>Querosene de aviação</h3>
+        <p>
+          Opera com Jet A-1, disponível em qualquer aeroporto, e leva 278,6 litros em tanques
+          flexíveis resistentes ao impacto, com revestimento anti-ruptura de série.
+        </p>
+      </div>
+      <div class="feat rise">
+        <span class="tag">Manutenção</span>
+        <h3>TBO de 2.200 horas</h3>
+        <p>
+          Revisão geral a cada 2.200 horas ou 12 anos, o que ocorrer primeiro. Programa de
+          manutenção previsível, com custo por hora conhecido desde o primeiro dia de operação.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESEMPENHO ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head rise">
+      <p class="eyebrow">Envelope de operação</p>
+      <h2>Números de missão</h2>
+      <p>
+        Valores de referência do fabricante, em condições padrão e peso máximo de decolagem.
+        Na prática, variam com temperatura, altitude-densidade, carga e perfil de voo.
+      </p>
+    </div>
+
+    <div class="perf rise">
+      <div class="perf-cell">
+        <div class="n">204 <span>km/h</span></div>
+        <div class="k">Cruzeiro</div>
+        <div class="s">110 kt, potência de cruzeiro</div>
+      </div>
+      <div class="perf-cell">
+        <div class="n">648 <span>km</span></div>
+        <div class="k">Alcance</div>
+        <div class="s">350 NM, sem reserva</div>
+      </div>
+      <div class="perf-cell">
+        <div class="n">3 <span>h</span></div>
+        <div class="k">Autonomia</div>
+        <div class="s">Aprox. 90 L/h de consumo</div>
+      </div>
+      <div class="perf-cell">
+        <div class="n">4.267 <span>m</span></div>
+        <div class="k">Teto de serviço</div>
+        <div class="s">14.000 ft de altitude máxima</div>
+      </div>
+      <div class="perf-cell">
+        <div class="n">3.048 <span>m</span></div>
+        <div class="k">Teto em pairado IGE</div>
+        <div class="s">10.000 ft com peso máximo</div>
+      </div>
+      <div class="perf-cell">
+        <div class="n">644 <span>kg</span></div>
+        <div class="k">Carga útil</div>
+        <div class="s">Combustível, tripulação e bagagem</div>
+      </div>
+      <div class="perf-cell">
+        <div class="n">278,6 <span>L</span></div>
+        <div class="k">Capacidade de combustível</div>
+        <div class="s">73,6 galões de Jet A-1</div>
+      </div>
+      <div class="perf-cell">
+        <div class="n">2</div>
+        <div class="k">Pás no rotor principal</div>
+        <div class="s">Cubo semirrígido, baixa manutenção</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FICHA TÉCNICA ============ -->
+<section class="section" id="ficha">
+  <div class="wrap">
+    <div class="section-head rise">
+      <p class="eyebrow">Especificações</p>
+      <h2>Ficha técnica</h2>
+    </div>
+
+    <div class="specs rise">
+      <div class="spec-group">
+        <h3>Motor</h3>
+        <dl>
+          <div class="spec-row"><dt>Modelo</dt><dd>Rolls-Royce RR300</dd></div>
+          <div class="spec-row"><dt>Tipo</dt><dd>Turboeixo</dd></div>
+          <div class="spec-row"><dt>Potência instalada</dt><dd>300 shp</dd></div>
+          <div class="spec-row"><dt>Decolagem (5 min)</dt><dd>270 shp</dd></div>
+          <div class="spec-row"><dt>Máxima contínua</dt><dd>224 shp</dd></div>
+          <div class="spec-row"><dt>Combustível</dt><dd>Jet A / Jet A-1</dd></div>
+          <div class="spec-row"><dt>TBO</dt><dd>2.200 h / 12 anos</dd></div>
+        </dl>
+
+        <h3 style="margin-top:44px;">Pesos</h3>
+        <dl>
+          <div class="spec-row"><dt>Máximo de decolagem</dt><dd>1.225 kg</dd></div>
+          <div class="spec-row"><dt>Vazio, típico</dt><dd>&#8776; 581 kg</dd></div>
+          <div class="spec-row"><dt>Carga útil</dt><dd>&#8776; 644 kg</dd></div>
+          <div class="spec-row"><dt>Bagagem</dt><dd>136 kg</dd></div>
+        </dl>
+      </div>
+
+      <div class="spec-group">
+        <h3>Desempenho</h3>
+        <dl>
+          <div class="spec-row"><dt>Velocidade de cruzeiro</dt><dd>204 km/h</dd></div>
+          <div class="spec-row"><dt>Alcance máximo</dt><dd>648 km</dd></div>
+          <div class="spec-row"><dt>Autonomia</dt><dd>&#8776; 3 h + reserva</dd></div>
+          <div class="spec-row"><dt>Altitude máxima</dt><dd>4.267 m</dd></div>
+          <div class="spec-row"><dt>Pairado IGE (MTOW)</dt><dd>3.048 m</dd></div>
+        </dl>
+
+        <h3 style="margin-top:44px;">Dimensões e capacidades</h3>
+        <dl>
+          <div class="spec-row"><dt>Diâmetro do rotor principal</dt><dd>10,06 m</dd></div>
+          <div class="spec-row"><dt>Comprimento total</dt><dd>11,86 m</dd></div>
+          <div class="spec-row"><dt>Altura</dt><dd>&#8776; 3,5 m</dd></div>
+          <div class="spec-row"><dt>Assentos</dt><dd>5</dd></div>
+          <div class="spec-row"><dt>Combustível</dt><dd>278,6 L</dd></div>
+          <div class="spec-row"><dt>Volume do porta-malas</dt><dd>0,5 m&sup3;</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIGURAÇÕES ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head rise">
+      <p class="eyebrow">Versões e opcionais</p>
+      <h2>Configurável para a missão</h2>
+      <p>
+        A mesma célula atende do transporte executivo à operação sobre a água. Os itens abaixo
+        são de fábrica &mdash; a combinação depende do que o operador precisa fazer.
+      </p>
+    </div>
+
+    <div class="opts rise">
+      <div class="opt">
+        <div class="code">Marine</div>
+        <div><strong>Flutuadores fixos</strong><p>Versão com flutuadores para operação sobre a água, litoral e apoio a embarcações.</p></div>
+      </div>
+      <div class="opt">
+        <div class="code">Cargo</div>
+        <div><strong>Gancho de carga externa</strong><p>Transporte de carga suspensa para obras, linhas de transmissão e apoio remoto.</p></div>
+      </div>
+      <div class="opt">
+        <div class="code">Aviônica</div>
+        <div><strong>Garmin de tela de vidro</strong><p>Painéis integrados com navegação, tráfego e alerta de terreno no lugar dos instrumentos analógicos.</p></div>
+      </div>
+      <div class="opt">
+        <div class="code">Piloto auto.</div>
+        <div><strong>Estabilização em três eixos</strong><p>Piloto automático que reduz a carga de trabalho em trechos longos e em condições de baixa referência visual.</p></div>
+      </div>
+      <div class="opt">
+        <div class="code">Conforto</div>
+        <div><strong>Ar-condicionado</strong><p>Sistema de fábrica, indispensável em operação executiva no clima brasileiro.</p></div>
+      </div>
+      <div class="opt">
+        <div class="code">Missão</div>
+        <div><strong>Policial e ENG</strong><p>Configurações com câmera giroestabilizada, holofote e consoles para vigilância aérea e jornalismo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="section close">
+  <div class="wrap close-grid">
+    <div class="rise">
+      <p class="eyebrow">Próximo passo</p>
+      <h2>Voe antes de decidir</h2>
+      <p>
+        Agende uma demonstração, peça a análise de custo operacional para o seu perfil de voo
+        ou receba as opções disponíveis para entrega. Respondemos com a configuração e o prazo
+        real, não com um catálogo.
+      </p>
+    </div>
+    <!-- EDITAR: substituir os canais de contato abaixo -->
+    <div class="contact rise">
+      <a href="https://wa.me/5500000000000">
+        <span class="who">WhatsApp</span>
+        <span class="what">Falar agora</span>
+      </a>
+      <a href="mailto:contato@exemplo.com.br">
+        <span class="who">E-mail</span>
+        <span class="what">contato@exemplo.com.br</span>
+      </a>
+      <a href="tel:+5500000000000">
+        <span class="who">Telefone</span>
+        <span class="what">+55 (00) 0000-0000</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">R66 Turbine</div>
+    <p>
+      Dados de desempenho, pesos e dimensões baseados nas informações publicadas pelo fabricante
+      e sujeitos a alteração. Valores reais dependem de configuração, equipamentos instalados,
+      temperatura, altitude-densidade e perfil de missão. Confirme sempre no Manual de Voo da
+      aeronave e na documentação de certificação vigente antes de qualquer decisão operacional
+      ou comercial.
+    </p>
+    <p>
+      Robinson e R66 são marcas de seus respectivos titulares. Esta página é material informativo
+      e não constitui oferta, proposta comercial ou documento oficial do fabricante.
+    </p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.rise');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var siblings = Array.prototype.slice.call(el.parentNode.children).filter(function (n) {
+          return n.classList && n.classList.contains('rise');
+        });
+        var i = Math.max(0, siblings.indexOf(el));
+        el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
